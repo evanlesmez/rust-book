@@ -1,10 +1,12 @@
 mod problems_8_3;
 
 fn main() {
-    let v: Vec<i32> = vec![1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+    let v: Vec<i32> = vec![1, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 10, 11, 12, 13, 14, 15];
     println!("{v:#?}");
     dbg!(problems_8_3::median(&v[..3]));
     dbg!(problems_8_3::median(&v[..8]));
+    dbg!(problems_8_3::mode(&v[..7]));
+    dbg!(problems_8_3::mode(&v));
     //foo();
 }
 
