@@ -26,3 +26,21 @@ pub fn mode(numbers: &[i32]) -> Vec<&i32> {
     }
     modes
 }
+
+use std::fmt::Write;
+pub fn pig_latin(msg: &str) -> String {
+    let mut s = String::new();
+    for word in msg.split_whitespace() {
+        let mut chars = word.chars();
+        let first = chars.next().unwrap();
+        let rest = chars.as_str();
+        if matches!(first, 'a' | 'e' | 'i' | 'o' | 'u') {
+            s.write_fmt(format_args!("{word}-hay")).unwrap();
+            //could do multiple s.push_str instead
+        } else {
+            write!(s, "{rest}-{first}ay").unwrap();
+        }
+        s.push_str(" ");
+    }
+    s
+}

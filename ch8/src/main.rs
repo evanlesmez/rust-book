@@ -7,6 +7,7 @@ fn main() {
     dbg!(problems_8_3::median(&v[..8]));
     dbg!(problems_8_3::mode(&v[..7]));
     dbg!(problems_8_3::mode(&v));
+    dbg!(problems_8_3::pig_latin("hello there ant bruv"));
     //foo();
 }
 
