@@ -44,3 +44,14 @@ pub fn pig_latin(msg: &str) -> String {
     }
     s
 }
+
+pub fn company_departmant_registry_interface() {
+    let mut department_registry: HashMap<String, Vec<String>> = HashMap::new();
+
+    // hashmap of department name key with vector of person names as value
+    // text prompt is "add {person} to {department}
+    // list department is other option which returns list of names sorted alphabetically
+    //
+    //
+    // Review how to get and validate user text input
+}
