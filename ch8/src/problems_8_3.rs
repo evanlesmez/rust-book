@@ -66,6 +66,7 @@ pub fn company_departmant_registry_interface() {
                     .or_insert(vec![]);
                 if !names.contains(&name) {
                     names.push(name);
+                    names.sort();
                 }
             }
             "list" => {
@@ -81,13 +82,5 @@ pub fn company_departmant_registry_interface() {
 
             _ => println!("Enter valid command:\nadd [name] to [department]\nlist [department]"),
         }
-
-        // hashmap of department name key with vector of person names as value
-        // text prompt is "add {person} to {department}
-        // list department is other option which returns list of names sorted alphabetically
-        //
-        //
-        // Review how to get and validate user text input
-        // {
     }
 }
