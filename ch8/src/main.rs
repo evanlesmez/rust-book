@@ -8,6 +8,8 @@ fn main() {
     dbg!(problems_8_3::mode(&v[..7]));
     dbg!(problems_8_3::mode(&v));
     dbg!(problems_8_3::pig_latin("hello there ant bruv"));
+
+    problems_8_3::company_departmant_registry_interface()
     //foo();
 }
 

@@ -45,13 +45,49 @@ pub fn pig_latin(msg: &str) -> String {
     s
 }
 
+use std::io;
 pub fn company_departmant_registry_interface() {
     let mut department_registry: HashMap<String, Vec<String>> = HashMap::new();
+    loop {
+        dbg!(&department_registry);
+        let mut response = String::new();
+        io::stdin()
+            .read_line(&mut response)
+            .expect("Failed to read line");
 
-    // hashmap of department name key with vector of person names as value
-    // text prompt is "add {person} to {department}
-    // list department is other option which returns list of names sorted alphabetically
-    //
-    //
-    // Review how to get and validate user text input
+        let mut words = response.split_whitespace();
+        let first_word = words.next().unwrap();
+        match first_word.to_lowercase().as_str() {
+            "add" => {
+                let name = String::from(words.next().unwrap());
+                let department = words.nth(1).unwrap();
+                let names = department_registry
+                    .entry(String::from(department))
+                    .or_insert(vec![]);
+                if !names.contains(&name) {
+                    names.push(name);
+                }
+            }
+            "list" => {
+                let department = words.next().unwrap();
+                if let Some(names) = department_registry.get(department) {
+                    for name in names {
+                        println!("{name}");
+                    }
+                } else {
+                    println!("No one found in department {department}")
+                }
+            }
+
+            _ => println!("Enter valid command:\nadd [name] to [department]\nlist [department]"),
+        }
+
+        // hashmap of department name key with vector of person names as value
+        // text prompt is "add {person} to {department}
+        // list department is other option which returns list of names sorted alphabetically
+        //
+        //
+        // Review how to get and validate user text input
+        // {
+    }
 }
