@@ -46,15 +46,19 @@ pub fn pig_latin(msg: &str) -> String {
 }
 
 use std::io;
-pub fn company_departmant_registry_interface() {
+pub fn company_department_registry_interface() {
     let mut department_registry: HashMap<String, Vec<String>> = HashMap::new();
+    let mut response = String::new();
     loop {
-        dbg!(&department_registry);
-        let mut response = String::new();
-        io::stdin()
+        // dbg!(&department_registry);
+        response.clear();
+        let bytes_read = io::stdin()
             .read_line(&mut response)
             .expect("Failed to read line");
 
+        if bytes_read == 0 {
+            break;
+        }
         let mut words = response.split_whitespace();
         let first_word = words.next().unwrap();
         match first_word.to_lowercase().as_str() {
@@ -63,20 +67,28 @@ pub fn company_departmant_registry_interface() {
                 let department = words.nth(1).unwrap();
                 let names = department_registry
                     .entry(String::from(department))
-                    .or_insert(vec![]);
+                    .or_default();
                 if !names.contains(&name) {
                     names.push(name);
                     names.sort();
                 }
             }
             "list" => {
-                let department = words.next().unwrap();
-                if let Some(names) = department_registry.get(department) {
-                    for name in names {
-                        println!("{name}");
+                if let Some(department) = words.next() {
+                    if let Some(names) = department_registry.get(department) {
+                        for name in names {
+                            println!("{name}");
+                        }
+                    } else {
+                        println!("No one found in department {department}")
                     }
                 } else {
-                    println!("No one found in department {department}")
+                    for (department, names) in department_registry.iter() {
+                        println!("{department}");
+                        for name in names {
+                            println!("  {name}");
+                        }
+                    }
                 }
             }
 
